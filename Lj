@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LJ University | Ahmedabad</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        :root {
+            --primary: #066FC4;      /* Official LJU blue */
+            --dark: #0b3c5d;         /* Deep navy for header/footer */
+            --accent: #f4c724;       /* Warm gold/yellow accent */
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--light);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        header {
+            background: var(--dark);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        header ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+        }
+
+        header ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        header ul li a:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Hero */
+        .hero {
+            height: 90vh;
+            min-height: 600px;
+            background: linear-gradient(rgba(6, 111, 196, 0.75), rgba(11, 60, 93, 0.85)),
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1') center/cover no-repeat;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .hero a {
+            display: inline-block;
+            background: var(--accent);
+            color: #1a1a1a;
+            padding: 14px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(244, 199, 36, 0.4);
+        }
+
+        .hero a:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(244, 199, 36, 0.5);
+            background: #ffd54f;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 30px;
+            max-width: 1200px;
+            margin: auto;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section h2 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 2.5rem;
+            font-size: 2.8rem;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 2.2rem;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 40px rgba(6, 111, 196, 0.18);
+            border: 2px solid var(--primary);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.6rem;
+        }
+
+        /* Contact */
+        .contact {
+            text-align: center;
+            font-size: 1.3rem;
+            background: rgba(6, 111, 196, 0.05);
+            border-radius: 12px;
+            padding: 3rem 1rem;
+        }
+
+        .contact p {
+            margin: 1rem 0;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scroll reveal trigger */
+        @media (prefers-reduced-motion: reduce) {
+            section, .hero-content {
+                transition: none;
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#campus">Campus</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</header>
+
+<!-- Home -->
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h1>LJ University</h1>
+        <p>Empowering Education • Inspiring Innovation</p>
+        <a href="#about">Know More</a>
+    </div>
+</div>
+
+<!-- About -->
+<section id="about">
+    <h2>About LJ University</h2>
+    <p style="text-align:center; font-size:1.3rem; max-width:800px; margin:0 auto;">
+        LJ University (Lok Jagruti Kendra University) is a leading private university in Ahmedabad, Gujarat, 
+        offering quality education across diverse disciplines with modern infrastructure, 
+        experienced faculty, strong industry connections, and a focus on innovation and skill development.
+    </p>
+</section>
+
+<!-- Courses -->
+<section id="courses">
+    <h2>Our Courses</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Engineering</h3>
+            <p>B.E. / B.Tech & M.E. / M.Tech programs with advanced labs and industry projects (AI/ML, Computer, Civil, Chemical & more).</p>
+        </div>
+        <div class="card">
+            <h3>Management</h3>
+            <p>BBA, MBA & specialized programs focused on leadership, entrepreneurship and global business skills.</p>
+        </div>
+        <div class="card">
+            <h3>Computer Applications & IT</h3>
+            <p>BCA, MCA, AI, Data Science, Cyber Security & cutting-edge software development programs.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Campus -->
+<section id="campus">
+    <h2>Campus Life</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Smart Classrooms</h3>
+            <p>Technology-enabled learning with modern ICT tools and interactive sessions.</p>
+        </div>
+        <div class="card">
+            <h3>Sports & Culture</h3>
+            <p>Vibrant sports facilities, cultural fests, Garba nights, and student clubs.</p>
+        </div>
+        <div class="card">
+            <h3>Placements</h3>
+            <p>Strong placement cell with excellent industry tie-ups and consistent high placement records.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <p>Email: info@ljku.edu.in</p>
+    <p>Phone: 1800-121-0082</p>
+    <p>LJ Campus, Near Sarkhej-Sanand Circle, Off S.G. Road, Ahmedabad - 382210, Gujarat</p>
+</section>
+
+<footer>
+    © 2026 LJ University (Lok Jagruti Kendra University) | Ahmedabad, Gujarat
+</footer>
+
+<script>
+// Simple scroll reveal animation
+const sections = document.querySelectorAll('section');
+
+const revealSection = () => {
+    sections.forEach(section => {
+        const sectionTop = section.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        
+        if (sectionTop < windowHeight - 100) {
+            section.classList.add('visible');
+        }
+    });
+};
+
+window.addEventListener('scroll', revealSection);
+revealSection(); // Initial check
+</script>
+
+</body>
+</html>
